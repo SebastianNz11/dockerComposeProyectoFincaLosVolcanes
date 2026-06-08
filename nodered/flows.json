@@ -1,0 +1,268 @@
+[
+    {
+        "id": "c65a01949197fd5f",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "broker1",
+        "type": "mqtt-broker",
+        "name": "Mosquitto",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "nodered",
+        "usetls": false,
+        "compatmode": false,
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": ""
+    },
+    {
+        "id": "fe95fbd91889cff2",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "InfluxDB local",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://influxdb:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "bdb5d259f33d8e93",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "InfluxDB local",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://influxdb:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "inj1",
+        "type": "inject",
+        "z": "c65a01949197fd5f",
+        "name": "Cada 5s",
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 180,
+        "wires": [
+            [
+                "fn1"
+            ]
+        ]
+    },
+    {
+        "id": "fn1",
+        "type": "function",
+        "z": "c65a01949197fd5f",
+        "name": "Sensor humedad",
+        "func": "msg.topic = 'sensores/humedad';\nmsg.payload = {\n    valor: Math.floor(Math.random()*60)+30,\n    unidad: '%',\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 240,
+        "wires": [
+            [
+                "mqtt1",
+                "dbg1",
+                "d46fb554a1a95a9a"
+            ]
+        ]
+    },
+    {
+        "id": "inj2",
+        "type": "inject",
+        "z": "c65a01949197fd5f",
+        "name": "Cada 5s",
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 340,
+        "wires": [
+            [
+                "fn2"
+            ]
+        ]
+    },
+    {
+        "id": "fn2",
+        "type": "function",
+        "z": "c65a01949197fd5f",
+        "name": "Sensor temperatura",
+        "func": "msg.topic = 'sensores/temperatura';\nmsg.payload = {\n  valor: Math.floor(Math.random() * 25) + 15,\n  unidad: 'C',\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 400,
+        "wires": [
+            [
+                "mqtt1",
+                "dbg1",
+                "242260d9e1a50661"
+            ]
+        ]
+    },
+    {
+        "id": "inj3",
+        "type": "inject",
+        "z": "c65a01949197fd5f",
+        "name": "Cada 10s",
+        "repeat": "10",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 520,
+        "wires": [
+            [
+                "fn3"
+            ]
+        ]
+    },
+    {
+        "id": "fn3",
+        "type": "function",
+        "z": "c65a01949197fd5f",
+        "name": "Nivel de agua",
+        "func": "msg.topic = 'sensores/agua';\nmsg.payload = {\n    valor: Math.floor(Math.random()*100),\n    unidad: '%',\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 540,
+        "wires": [
+            [
+                "mqtt1",
+                "dbg1",
+                "c06351923ba71037"
+            ]
+        ]
+    },
+    {
+        "id": "mqtt1",
+        "type": "mqtt out",
+        "z": "c65a01949197fd5f",
+        "name": "Publicar MQTT",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "broker": "broker1",
+        "x": 760,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "dbg1",
+        "type": "debug",
+        "z": "c65a01949197fd5f",
+        "name": "Ver datos",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "x": 720,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "d46fb554a1a95a9a",
+        "type": "influxdb out",
+        "z": "c65a01949197fd5f",
+        "influxdb": "bdb5d259f33d8e93",
+        "name": "Humedad",
+        "measurement": "humedad",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "iot-org",
+        "bucket": "sensores",
+        "x": 640,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "c06351923ba71037",
+        "type": "influxdb out",
+        "z": "c65a01949197fd5f",
+        "influxdb": "bdb5d259f33d8e93",
+        "name": "",
+        "measurement": "agua",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "iot-org",
+        "bucket": "sensores",
+        "x": 730,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "242260d9e1a50661",
+        "type": "influxdb out",
+        "z": "c65a01949197fd5f",
+        "influxdb": "bdb5d259f33d8e93",
+        "name": "",
+        "measurement": "temperatura",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "iot-org",
+        "bucket": "sensores",
+        "x": 710,
+        "y": 240,
+        "wires": []
+    }
+]
