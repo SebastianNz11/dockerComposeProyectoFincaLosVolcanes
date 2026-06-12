@@ -18,7 +18,11 @@
             }
         },
         "debug": {
-            "clearType": "all"
+            "clearType": "all",
+            "filter": "filterSelected",
+            "filteredNodes": [
+                "ad41248f6fda786b"
+            ]
         }
     }
 }

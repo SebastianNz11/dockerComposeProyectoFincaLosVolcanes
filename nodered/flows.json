@@ -96,7 +96,8 @@
             [
                 "mqtt1",
                 "dbg1",
-                "d46fb554a1a95a9a"
+                "d46fb554a1a95a9a",
+                "ad41248f6fda786b"
             ]
         ]
     },
@@ -207,6 +208,9 @@
         "console": false,
         "tostatus": false,
         "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
         "x": 720,
         "y": 580,
         "wires": []
@@ -263,6 +267,23 @@
         "bucket": "sensores",
         "x": 710,
         "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ad41248f6fda786b",
+        "type": "debug",
+        "z": "c65a01949197fd5f",
+        "name": "debug humedad",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 120,
         "wires": []
     }
 ]

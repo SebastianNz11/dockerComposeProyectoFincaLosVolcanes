@@ -83,15 +83,21 @@
         "type": "function",
         "z": "c65a01949197fd5f",
         "name": "Sensor humedad",
-        "func": "msg.topic = 'sensores/humedad';\nmsg.payload = JSON.stringify({\n  valor: Math.floor(Math.random()*60)+30,\n  unidad: '%',\n  timestamp: new Date().toISOString()\n});\nreturn msg;",
+        "func": "msg.topic = 'sensores/humedad';\nmsg.payload = {\n    valor: Math.floor(Math.random()*60)+30,\n    unidad: '%',\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
         "x": 330,
         "y": 240,
         "wires": [
             [
                 "mqtt1",
                 "dbg1",
-                "d46fb554a1a95a9a"
+                "d46fb554a1a95a9a",
+                "ad41248f6fda786b"
             ]
         ]
     },
@@ -120,8 +126,13 @@
         "type": "function",
         "z": "c65a01949197fd5f",
         "name": "Sensor temperatura",
-        "func": "msg.topic = 'sensores/temperatura';\nmsg.payload = JSON.stringify({\n  valor: Math.floor(Math.random()*25)+15,\n  unidad: 'C',\n  timestamp: new Date().toISOString()\n});\nreturn msg;",
+        "func": "msg.topic = 'sensores/temperatura';\nmsg.payload = {\n  valor: Math.floor(Math.random() * 25) + 15,\n  unidad: 'C',\n  timestamp: new Date().toISOString()\n};\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
         "x": 380,
         "y": 400,
         "wires": [
@@ -157,8 +168,13 @@
         "type": "function",
         "z": "c65a01949197fd5f",
         "name": "Nivel de agua",
-        "func": "msg.topic = 'sensores/agua';\nmsg.payload = JSON.stringify({\n  valor: Math.floor(Math.random()*100),\n  unidad: '%',\n  timestamp: new Date().toISOString()\n});\nreturn msg;",
+        "func": "msg.topic = 'sensores/agua';\nmsg.payload = {\n    valor: Math.floor(Math.random()*100),\n    unidad: '%',\n    timestamp: new Date().toISOString()\n};\nreturn msg;",
         "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
         "x": 360,
         "y": 540,
         "wires": [
@@ -248,6 +264,23 @@
         "bucket": "sensores",
         "x": 710,
         "y": 240,
+        "wires": []
+    },
+    {
+        "id": "ad41248f6fda786b",
+        "type": "debug",
+        "z": "c65a01949197fd5f",
+        "name": "debug humedad",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 380,
+        "y": 120,
         "wires": []
     }
 ]
